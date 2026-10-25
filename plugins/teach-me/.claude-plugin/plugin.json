@@ -1,0 +1,11 @@
+{
+  "name": "teach-me",
+  "version": "0.1.0",
+  "description": "/teach: learn a topic over many sessions with short HTML lessons, labs, quizzes and spaced workouts.",
+  "author": {
+    "name": "thebhdn"
+  },
+  "repository": "https://github.com/thebhdn/teach-me",
+  "license": "MIT",
+  "keywords": ["learning", "teaching", "lessons", "spaced-repetition"]
+}

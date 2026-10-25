@@ -1,0 +1,224 @@
+/* Shared course stylesheet. Every lesson, reference and workout links this. */
+:root {
+  --bg: #fffff8;
+  --fg: #1d1d1b;
+  --muted: #6b6a63;
+  --rule: #d9d6c8;
+  --accent: #8a3b12;
+  --accent-soft: #f4e7dc;
+  --code-bg: #f3f1e7;
+  --ok: #2f6b2f;
+  --ok-soft: #e3f0e0;
+  --bad: #9b2222;
+  --bad-soft: #f6e0e0;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1a17;
+    --fg: #e9e6da;
+    --muted: #a19e92;
+    --rule: #3a3832;
+    --accent: #e39a6b;
+    --accent-soft: #3a2a20;
+    --code-bg: #26241f;
+    --ok: #8fcf8f;
+    --ok-soft: #22331f;
+    --bad: #ef8c8c;
+    --bad-soft: #3a2222;
+  }
+}
+
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  line-height: 1.55;
+}
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1rem 5rem;
+}
+
+/* Header */
+.kicker {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1 { font-weight: 400; font-size: 2.1rem; line-height: 1.15; margin: 0.3rem 0 0.4rem; }
+h2 { font-weight: 400; font-style: italic; font-size: 1.4rem; margin: 2.6rem 0 0.6rem; }
+h3 { font-family: var(--sans); font-size: 0.9rem; margin: 1.6rem 0 0.4rem; }
+.subtitle { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
+.meta {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.5rem 0;
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+p, li { hyphens: auto; }
+code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  background: var(--code-bg);
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+}
+pre {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  background: var(--code-bg);
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  border-left: 3px solid var(--rule);
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+
+/* Citation: small superscript link to a source. */
+.cite {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  vertical-align: super;
+  text-decoration: none;
+  margin-left: 1px;
+}
+
+/* Callouts */
+.goal, .source, .ask {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  padding: 0.8rem 1rem;
+  margin: 1.4rem 0;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+.goal strong, .source strong, .ask strong { display: block; margin-bottom: 0.2rem; }
+.ask { border-left-color: var(--muted); background: transparent; border: 1px dashed var(--rule); }
+.key { border-left: 3px solid var(--fg); padding-left: 0.9rem; margin: 1.2rem 0; }
+
+/* Numbered flow steps */
+ol.flow { counter-reset: step; list-style: none; padding: 0; }
+ol.flow > li { counter-increment: step; position: relative; padding-left: 2.2rem; margin: 0.8rem 0; }
+ol.flow > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0.05rem;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  font-family: var(--sans); font-size: 0.75rem; text-align: center; line-height: 1.5rem;
+  border: 1px solid var(--accent); color: var(--accent);
+}
+.where { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); display: block; }
+
+/* Diagram (ASCII or SVG) */
+figure { margin: 1.6rem 0; }
+figcaption { font-family: var(--sans); font-size: 0.75rem; color: var(--muted); margin-top: 0.4rem; }
+.diagram { font-family: var(--mono); font-size: 0.7rem; line-height: 1.35; white-space: pre; overflow-x: auto; background: none; border: 1px solid var(--rule); padding: 1rem; }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.8rem; margin: 1rem 0; }
+th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; border-bottom: 2px solid var(--fg); }
+
+/* Footer nav */
+nav.lessons {
+  font-family: var(--sans); font-size: 0.8rem;
+  border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem;
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+
+/* Print */
+@media print {
+  html { font-size: 11pt; }
+  main { max-width: none; padding: 0; }
+  .quiz button, .order button, .recall button { display: none; }
+  a { color: inherit; }
+  pre, .diagram, figure, .quiz-q { break-inside: avoid; }
+}
+
+/* Progressive hints */
+details { font-family: var(--sans); font-size: 0.85rem; border: 1px solid var(--rule); padding: 0.5rem 0.8rem; margin: 0.5rem 0; }
+details summary { cursor: pointer; color: var(--accent); }
+details p { margin: 0.5rem 0 0.2rem; }
+
+/* Annotated snippet: header says what it is, notes say what each part means.
+   <div class="snip"><div class="snip-head"><span class="tag">YAML</span> Title <span class="who">who writes it</span></div>
+   <pre><code>... <b class="n">1</b> ...</code></pre>
+   <ol class="snip-notes"><li>meaning of marker 1</li></ol>
+   <p class="snip-why"><strong>Why it matters:</strong> ...</p></div> */
+.snip { border: 1px solid var(--rule); margin: 1.4rem 0; }
+.snip-head { font-family: var(--sans); font-size: 0.78rem; padding: 0.45rem 0.8rem; border-bottom: 1px solid var(--rule); display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+.snip-head .tag { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--accent); color: var(--accent); padding: 0 0.35rem; }
+.snip-head .who { margin-left: auto; color: var(--muted); font-style: italic; }
+.snip pre { margin: 0; border-left: none; }
+.snip b.n { display: inline-block; min-width: 1.1rem; font-family: var(--sans); font-size: 0.62rem; font-weight: 600; text-align: center; color: var(--bg); background: var(--accent); border-radius: 50%; margin-left: 0.4rem; }
+.snip .new { background: var(--ok-soft); }
+ol.snip-notes { font-family: var(--sans); font-size: 0.8rem; margin: 0; padding: 0.6rem 0.8rem 0.6rem 2.2rem; border-top: 1px solid var(--rule); }
+ol.snip-notes li { margin: 0.25rem 0; }
+ol.snip-notes li::marker { color: var(--accent); font-weight: 600; }
+.snip-why { font-family: var(--sans); font-size: 0.8rem; margin: 0; padding: 0.6rem 0.8rem; border-top: 1px dashed var(--rule); }
+
+/* Hands-on block: goal, before you start, steps with expected output. */
+.run { border: 1px solid var(--accent); margin: 1.6rem 0; font-family: var(--sans); font-size: 0.85rem; }
+.run > .run-head { background: var(--accent-soft); padding: 0.55rem 0.9rem; font-weight: 600; }
+.run > .run-body { padding: 0.4rem 0.9rem 0.8rem; }
+.run dl { margin: 0.4rem 0; }
+.run dt { font-weight: 600; margin-top: 0.7rem; }
+.run dd { margin: 0.2rem 0 0; }
+.run pre { font-size: 0.72rem; margin: 0.4rem 0; }
+.run .expect { border-left-color: var(--ok); }
+/* Per step: .why (purpose), ul.cmds (what each command does), .look (how to read the output), .real (where it is used). */
+.run .why, .run .look, .run .real { margin: 0.35rem 0; }
+.run .look { border-left: 3px solid var(--ok); padding-left: 0.6rem; }
+.run .real { color: var(--muted); }
+.run ul.cmds { margin: 0.3rem 0; padding-left: 1.2rem; }
+.run ul.cmds li { margin: 0.2rem 0; }
+
+/* Diagrams: inline SVG that follows the theme.
+   <figure><svg class="dg" viewBox="0 0 680 400" role="img" aria-label="...">
+     <defs><marker id="PREFIX-a" class="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+     <rect class="core" .../> <rect class="prov" .../> <text class="t">Label</text>
+     <line class="ref" marker-end="url(#PREFIX-a)" .../>  (use a unique PREFIX per svg)
+   </svg><figcaption>...</figcaption></figure>
+   Lines: .ref solid (spec ref, call), .owner dashed accent (owner ref, reply), .clone dotted (copy), .status green (status flows up). */
+svg.dg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+.dg text { fill: var(--fg); font-size: 12px; }
+.dg text.t { font-weight: 600; }
+.dg text.s { font-size: 10px; fill: var(--muted); }
+.dg text.l { font-size: 10px; font-family: var(--mono); }
+.dg text.acc { fill: var(--accent); }
+.dg text.okc { fill: var(--ok); }
+.dg rect, .dg .node { stroke-width: 1.2; }
+.dg .core { fill: var(--code-bg); stroke: var(--fg); }
+.dg .prov { fill: var(--accent-soft); stroke: var(--accent); }
+.dg .plain { fill: var(--bg); stroke: var(--rule); }
+.dg .hit { fill: var(--ok-soft); stroke: var(--ok); }
+.dg .skip { fill: var(--bg); stroke: var(--rule); stroke-dasharray: 3 3; }
+.dg .ref, .dg .owner, .dg .clone, .dg .status, .dg .life { fill: none; stroke-width: 1.3; }
+.dg .ref { stroke: var(--fg); }
+.dg .owner { stroke: var(--accent); stroke-dasharray: 6 4; }
+.dg .clone { stroke: var(--muted); stroke-dasharray: 2 3; }
+.dg .status { stroke: var(--ok); }
+.dg .life { stroke: var(--rule); stroke-dasharray: 4 4; }
+.dg .ah path { fill: var(--fg); }
+.dg .ah-acc path { fill: var(--accent); }
+.dg .ah-mut path { fill: var(--muted); }
+.dg .ah-ok path { fill: var(--ok); }
+@media print { svg.dg { break-inside: avoid; } }
+
+/* Long output lines (logs, command output): wrap instead of scrolling, so markers and late fields stay visible. */
+pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }

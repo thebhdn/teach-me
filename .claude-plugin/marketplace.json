@@ -1,0 +1,16 @@
+{
+  "name": "teach-me",
+  "owner": {
+    "name": "thebhdn"
+  },
+  "metadata": {
+    "description": "The /teach skill: a personal teacher inside Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "teach-me",
+      "source": "./plugins/teach-me",
+      "description": "/teach: learn a topic over many sessions with short HTML lessons, labs, quizzes and spaced workouts."
+    }
+  ]
+}

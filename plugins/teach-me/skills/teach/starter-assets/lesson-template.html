@@ -1,0 +1,231 @@
+<!-- Lesson template: a skeleton that uses every component (goal, svg.dg figures, ol.flow, .snip with markers and pre.wrap, .run with failure table, .source, quiz-q/order/recall, .score, .ask, nav). Copy it, keep the structure, replace every {placeholder}. Paths assume ./lessons/ and ./assets/. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson {N}: {Lesson title}</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+
+<div class="kicker">{Course name} &middot; Lesson {N}</div>
+<h1>{Lesson title}</h1>
+<p class="subtitle">{One sentence: the question this lesson answers.}</p>
+<div class="meta">
+  <span>~{15} min reading + {10} min lab</span>
+  <span>Lab: <code>assets/lab/lab.sh</code></span>
+  <span>Cheat sheet: <a href="../reference/{cheat-sheet}.html">{Cheat sheet name}</a></span>
+</div>
+
+<div class="goal">
+  <strong>Your win for today</strong>
+  {One concrete thing the learner can do at the end that they could not do before. Tie it to MISSION.md.}
+</div>
+
+<h2>{The idea, in one picture}</h2>
+<p>
+{Short explanation of the core idea. Every claim has a citation.}<a class="cite" href="{https://primary-source}">[{source}]</a>
+</p>
+
+<!-- Box diagram. Classes: .core (main thing), .prov (part), .hit (highlight), .plain, .skip (dashed container).
+     Lines: .ref, .owner, .clone, .status. Give every svg a unique marker id prefix (here f1-). -->
+<figure>
+<svg class="dg" viewBox="0 0 680 200" role="img" aria-label="{What the figure shows}">
+  <defs><marker id="f1-a" class="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect class="skip" x="10" y="10" width="660" height="180"/>
+  <text class="s" x="20" y="28">{Where this runs}</text>
+  <rect class="core" x="40" y="50" width="220" height="110"/>
+  <text class="t" x="54" y="72">{Part A}</text>
+  <text class="l" x="54" y="92">{key field: value}</text>
+  <text class="s" x="54" y="110">{what it does}</text>
+  <rect class="prov" x="420" y="50" width="220" height="110"/>
+  <text class="t" x="434" y="72">{Part B}</text>
+  <text class="l" x="434" y="92">{key field: value}</text>
+  <text class="s" x="434" y="110">{what it does}</text>
+  <line class="ref" x1="260" y1="105" x2="418" y2="105" marker-end="url(#f1-a)"/>
+  <text class="t" x="340" y="96" text-anchor="middle">{what travels}</text>
+  <text class="s" x="340" y="122" text-anchor="middle">{a detail about it}</text>
+</svg>
+<figcaption>Figure 1. {What to notice in the figure.}</figcaption>
+</figure>
+
+<table>
+  <tr><th>{Term}</th><th>{What it is}</th><th>{Where you will see it today}</th></tr>
+  <tr><td>{term}</td><td>{one line}</td><td>{command, file or field}</td></tr>
+  <tr><td>{term}</td><td>{one line}</td><td>{command, file or field}</td></tr>
+</table>
+
+<h2>{What happens, step by step}</h2>
+<p>{One sentence that sets up the flow.}</p>
+<ol class="flow">
+  <li><strong>{Step name}.</strong> {What happens and why.}<a class="cite" href="{https://primary-source}">[{source}]</a></li>
+  <li><strong>{Step name}.</strong> {What happens and why.}</li>
+  <li><strong>{Step name}.</strong> {What happens and why.}</li>
+</ol>
+
+<!-- Sequence diagram: actors on top, dashed .life lines, one labelled arrow per message. -->
+<figure>
+<svg class="dg" viewBox="0 0 680 200" role="img" aria-label="{Sequence between actor A and actor B}">
+  <defs>
+    <marker id="f2-a" class="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="f2-acc" class="ah-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="f2-ok" class="ah-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="core" x="80" y="10" width="140" height="36"/>
+  <text class="t" x="150" y="33" text-anchor="middle">{Actor A}</text>
+  <rect class="core" x="460" y="10" width="140" height="36"/>
+  <text class="t" x="530" y="33" text-anchor="middle">{Actor B}</text>
+  <line class="life" x1="150" y1="46" x2="150" y2="192"/>
+  <line class="life" x1="530" y1="46" x2="530" y2="192"/>
+
+  <text class="l acc" x="340" y="72" text-anchor="middle">1  {request}</text>
+  <line class="owner" x1="150" y1="80" x2="528" y2="80" marker-end="url(#f2-acc)"/>
+  <text class="s" x="340" y="95" text-anchor="middle">{what is inside it}</text>
+
+  <text class="l" x="340" y="127" text-anchor="middle">2  {reply}</text>
+  <line class="ref" x1="530" y1="135" x2="152" y2="135" marker-end="url(#f2-a)"/>
+
+  <text class="l okc" x="340" y="167" text-anchor="middle">3  {result}</text>
+  <line class="status" x1="530" y1="175" x2="152" y2="175" marker-end="url(#f2-ok)"/>
+</svg>
+<figcaption>Figure 2. {What to notice in the sequence.}</figcaption>
+</figure>
+
+<h2>{Read the real thing}</h2>
+<p>{Say where the snippets come from: the learner's repo, the primary source, or real output from the lab.}</p>
+
+<!-- Annotated snippet: header (what, who writes it), numbered markers, one note per marker, "Why it matters". -->
+<div class="snip">
+  <div class="snip-head"><span class="tag">{YAML | code | output}</span> {What this is} <span class="who">{who writes it}; <code>{path/to/file:10-20}</code></span></div>
+<pre><code>{line}<b class="n">1</b>
+{line}
+{line}<b class="n">2</b></code></pre>
+  <ol class="snip-notes">
+    <li>{What marker 1 means.}</li>
+    <li>{What marker 2 means.}</li>
+  </ol>
+  <p class="snip-why"><strong>Why it matters:</strong> {How this links to today's win.}</p>
+</div>
+
+<!-- For long output lines: markers at line start and pre.wrap. -->
+<div class="snip">
+  <div class="snip-head"><span class="tag">output</span> <code>{command}</code> <span class="who">{who prints it, and when}</span></div>
+<pre class="wrap"><code><b class="n">1</b> {long output line}
+<b class="n">2</b> {long output line}</code></pre>
+  <ol class="snip-notes">
+    <li>{What to read on line 1.}</li>
+    <li>{What to read on line 2.}</li>
+  </ol>
+  <p class="snip-why"><strong>Why it matters:</strong> {How this helps the learner debug or decide.}</p>
+</div>
+
+<!-- Hands-on block. Run every step yourself first and paste the real output. -->
+<div class="run">
+  <div class="run-head">Hands-on ({10} min): {build it, watch it, break it}</div>
+  <div class="run-body">
+  <dl>
+    <dt>What you are doing</dt>
+    <dd>{What the learner builds or tests, and why. Which files are theirs to edit, which to leave.}</dd>
+
+    <dt>Before you start</dt>
+    <dd>{What to have ready. How to start the lab.}
+<pre><code>./assets/lab/lab.sh
+{prompt you land in}</code></pre></dd>
+
+    <dt>Step 1: {name}</dt>
+    <dd>
+      <p class="why"><b>Why this step:</b> {What the step builds or tests, and how it links to the win or a figure.}</p>
+<pre><code>{command}</code></pre>
+      <ul class="cmds">
+        <li><code>{command}</code>: {what it does, and what each new flag means}.</li>
+      </ul>
+<pre class="expect"><code>{real expected output}</code></pre>
+      <p class="look"><b>Read the output:</b> {Which lines to look at, what they mean, what they prove.}</p>
+      <p class="real"><b>In real life:</b> {Where this is used in real systems.}</p></dd>
+
+    <dt>Step 2: break it (predict first!)</dt>
+    <dd>
+      <p class="why"><b>Why this step:</b> {What you change on purpose, and the question to answer before running it.}</p>
+<pre><code>{command}</code></pre>
+      <ul class="cmds">
+        <li><code>{command}</code>: {what it does}.</li>
+      </ul>
+<pre class="expect"><code>{real error output}</code></pre>
+      <p class="look"><b>Read the output:</b> {Why it failed, and which part of Figure 2 broke.}</p></dd>
+
+    <dt>Step 3: clean up</dt>
+    <dd>
+      <p class="why"><b>Why this step:</b> to leave your machine as it was.</p>
+<pre><code>./assets/lab/cleanup.sh</code></pre>
+<pre class="expect"><code>{real cleanup output}</code></pre>
+      <p class="look"><b>Read the output:</b> {What was removed.}</p></dd>
+
+    <dt>If something goes wrong</dt>
+    <dd>
+      <table>
+        <tr><th>Message</th><th>Meaning</th></tr>
+        <tr><td><code>{error message}</code></td><td>{What it means and how to fix it.}</td></tr>
+        <tr><td><code>{error message}</code></td><td>{What it means and how to fix it.}</td></tr>
+      </table>
+    </dd>
+
+    <dt>What it proves</dt>
+    <dd>{One line.}</dd>
+  </dl>
+  </div>
+</div>
+
+<div class="source">
+  <strong>Read next (primary source, ~{10} min)</strong>
+  <a href="{https://primary-source}">{Title of the best source on this}</a>, {which sections to read, and where to stop}.
+</div>
+
+<h2>Practice</h2>
+<p>From memory. Look at the figures only after you answer.</p>
+
+<!-- data-answer is the 0-based index of the right answer. Same length for every answer; vary the position. -->
+<div class="quiz-q" data-answer="2" data-explain="{Why the right answer is right.}">
+  <p>1. {Question}</p>
+  <ol><li>{wrong answer of equal length}</li><li>{wrong answer of equal length}</li><li>{right answer of equal length}</li><li>{wrong answer of equal length}</li></ol>
+</div>
+
+<div class="quiz-q" data-answer="0" data-explain="{Why the right answer is right.}">
+  <p>2. {Question}</p>
+  <ol><li>{right answer of equal length}</li><li>{wrong answer of equal length}</li><li>{wrong answer of equal length}</li><li>{wrong answer of equal length}</li></ol>
+</div>
+
+<!-- Write the items in the correct order; quiz.js shuffles them. -->
+<div class="order" data-explain="{Why this is the order.}">
+  <p>3. Put these in order.</p>
+  <ol>
+    <li>{first}</li>
+    <li>{second}</li>
+    <li>{third}</li>
+  </ol>
+</div>
+
+<div class="recall">
+  <p>4. {Apply today's idea to a new case from the learner's own work. In your own words.}</p>
+  <div class="model">{Model answer.}</div>
+</div>
+
+<p><span class="score"></span></p>
+
+<div class="ask">
+  <strong>Ask me anything</strong>
+  I am your teacher. If anything in this lesson is unclear, ask me in the chat.
+  Tell me your score and what you predicted in step 2, so I can pick the next lesson.
+</div>
+
+<nav class="lessons">
+  <a href="{previous-lesson}.html">&larr; {Previous lesson}</a>
+  <a href="{next-lesson-or-reference}.html">{Next} &rarr;</a>
+</nav>
+
+</main>
+<script src="../assets/quiz.js"></script>
+<script>Practice.init();</script>
+</body>
+</html>
