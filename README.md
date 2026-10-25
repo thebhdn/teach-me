@@ -38,7 +38,7 @@ mkdir -p ~/learn/<topic> && cd ~/learn/<topic> && claude
 Then:
 
 | You type | What happens |
-|---|---|
+| --- | --- |
 | `/teach <topic>` | First time: a few questions about your goal, then lesson 1. |
 | `/teach` | Next lesson, picked from what you already know. |
 | `/teach <subtopic>` | A lesson on exactly that. |
@@ -77,7 +77,3 @@ To change the look of lessons, put your own `style.css`, `quiz.js` or `lesson-te
 
 Based on the `teach` skill from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
 This version adds workouts, labs, preferences and a shared component library for lessons.
-
-## License
-
-[MIT](LICENSE)
